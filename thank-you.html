@@ -1,91 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Thank You | Mreva Media Booking Confirmation</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="Booking confirmation from Mreva Media. We're excited to capture your moments!">
-    <meta name="keywords" content="booking confirmation, thank you, Mreva Media, photography, videography">
-    <meta name="author" content="Mreva Media Pty Ltd">
+  <title>Thank You | Mreva Media Booking Confirmation</title>
+  <meta name="description" content="Booking confirmation from Mreva Media. We're excited to capture your moments.">
+  <meta name="author" content="Mreva Holdings (Pty) Ltd">
+  <meta name="robots" content="noindex">
 
-    <!-- Open Graph -->
-    <meta property="og:title" content="Thank You | Mreva Media">
-    <meta property="og:description" content="We're excited to capture your moments! Thank you for booking with Mreva Media.">
-    <meta property="og:image" content="https://mrevamedia.co.za/images/og-thumbnail.jpg">
-    <meta property="og:url" content="https://mrevamedia.co.za/thank-you.html">
-    <meta property="og:type" content="website">
+  <meta property="og:title" content="Thank You | Mreva Media">
+  <meta property="og:description" content="We're excited to capture your moments. Thank you for booking with Mreva Media.">
+  <meta property="og:url" content="https://mrevamedia.co.za/thank-you.html">
+  <meta property="og:type" content="website">
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="shortcut icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <meta name="apple-mobile-web-app-title" content="Mreva Media" />
-    <link rel="manifest" href="/site.webmanifest" />
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0F0F10">
 
-    <!-- PWA Meta -->
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#000000">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="apple-touch-icon" href="/web-app-manifest-192x192.png">
-
-    <!-- Stylesheet -->
-    <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- NAVIGATION PANEL -->
-    <header class="nav-panel">
-      <div class="nav-logo">
-          <img src="images/white-logo.png" alt="Mreva Media Logo" width="90" />
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header data-site-header></header>
+
+  <main id="main">
+
+    <section class="page-hero">
+      <div class="page-hero__media">
+        <img src="images/wedding/wedding8.jpg" alt="">
       </div>
-      <nav class="nav-menu" id="navMenu">
-      <a class="nav-links" href="index.html">Home</a>
-      <a class="nav-links" href="services.html">Services</a>
-      <a class="nav-links" href="gallery.html">Gallery</a>
-      <a class="nav-links" href="contact.html">Contact</a>
-      <a class="nav-links" href="about.html">About</a>
-      </nav>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
-      </button>
-    </header>
-
-    <main class="thank-main">
-        <div class="thank-hero">
-            <h1>Thank You for Your Booking!</h1>
-            <p>Your request has been received. Our team will reach out shortly via WhatsApp or email to confirm the details.</p>
-            <a href="index.html" class="thank-cta-btn">Return to Homepage</a>
+      <div class="wrap">
+        <p class="eyebrow">Received</p>
+        <h1>Thank you for your <span class="accent">booking</span></h1>
+        <p>Your request has been received. Our team will reach out shortly via WhatsApp or email to confirm the details.</p>
+        <div class="btn-row" style="margin-top:2rem">
+          <a class="btn btn--solid" href="index.html">Return to Homepage</a>
+          <a class="btn btn--ghost" data-wa-link href="#" target="_blank" rel="noopener">WhatsApp Us</a>
         </div>
+      </div>
+    </section>
 
-        <div class="thank-info">
-            <p>In the meantime, discover more about our services and how we can bring your vision to life.</p>
-            <a href="services.html" class="thank-service-link">Explore Our Services</a>
+    <section class="section">
+      <div class="wrap">
+        <div class="grid grid--3" data-reveal>
+          <a class="tile" href="services.html">
+            <div class="tile__media"><img src="images/wedding/wedding1.jpg" alt="" loading="lazy"></div>
+            <div class="tile__body">
+              <div><h3>Explore Our Services</h3><p>Photography, video and drone</p></div>
+            </div>
+            <span class="tile__rule"></span>
+          </a>
+          <a class="tile" href="gallery.html">
+            <div class="tile__media"><img src="images/ceremony/ceremony1.jpg" alt="" loading="lazy"></div>
+            <div class="tile__body">
+              <div><h3>Browse the Gallery</h3><p>See our recent work</p></div>
+            </div>
+            <span class="tile__rule"></span>
+          </a>
+          <a class="tile" href="faq.html">
+            <div class="tile__media"><img src="images/photoshoot/photoshoot1.jpg" alt="" loading="lazy"></div>
+            <div class="tile__body">
+              <div><h3>Read the FAQs</h3><p>Deposits, timing and delivery</p></div>
+            </div>
+            <span class="tile__rule"></span>
+          </a>
         </div>
-    </main>
+      </div>
+    </section>
 
-    <!--Developed by Peacemaker Dev-->
-        <footer class="multi-page-footer">
-            <p>&copy; <span id="year"></span> MREVA MEDIA (Pty) Ltd | Reg: 2022/789204/07</p>
-            <p>Powered by Peacemaker Dev</p>
-        </footer>
+  </main>
 
-    <script>
-        document.getElementById("year").textContent = new Date().getFullYear();
-
-        document.addEventListener('DOMContentLoaded', function() {
-                const navToggle = document.getElementById('navToggle');
-                const navMenu = document.getElementById('navMenu');
-                navToggle.addEventListener('click', function() {
-                navMenu.classList.toggle('active');
-                navToggle.classList.toggle('active');
-                });
-            });
-    </script>
+  <footer data-site-footer></footer>
+  <script src="js/site.js"></script>
 </body>
 </html>
