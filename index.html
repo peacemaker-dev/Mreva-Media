@@ -10,7 +10,7 @@
   <meta name="author" content="Mreva Holdings (Pty) Ltd">
 
   <meta property="og:title" content="Mreva Media | Photography, Videography &amp; Drone Services">
-  <meta property="og:description" content="Capture life's biggest moments with Mreva Media — professional, elegant and unforgettable visual content.">
+  <meta property="og:description" content="Capture life's biggest moments with Mreva Media: professional, elegant and unforgettable visual content.">
   <meta property="og:image" content="https://mrevamedia.co.za/images/og-thumbnail.jpg">
   <meta property="og:url" content="https://mrevamedia.co.za/">
   <meta property="og:type" content="website">
@@ -44,7 +44,7 @@
       </div>
       <div class="wrap">
         <div class="hero__inner">
-          <p class="eyebrow">Capture &middot; Create &middot; Celebrate</p>
+          <!-- <p class="eyebrow">Capture &middot; Create &middot; Celebrate</p> -->
           <h1>Capturing moments that matter.<span class="accent">Cinematic visuals, timeless memories.</span></h1>
           <p>Turn your special day into lasting memories with cinematic photography and videography for weddings, graduations and cultural celebrations.</p>
           <div class="btn-row">
@@ -62,11 +62,11 @@
           <div>
             <p class="eyebrow">Who We Are</p>
             <h2>About Mreva Media</h2>
-            <p>At <strong>Mreva Media</strong> we don't just document events — we craft visual stories that celebrate culture, emotion and connection. Proudly based in Mandeni, KwaZulu-Natal, our team brings over five years of experience in photography, videography and drone services.</p>
+            <p>At <strong>Mreva Media</strong> we don't just document events, we craft visual stories that celebrate culture, emotion and connection. Proudly based in Mandeni, KwaZulu-Natal, our team brings over five years of experience in photography, videography and drone services.</p>
             <p>Whether it's a wedding, graduation or traditional ceremony, we capture the essence of your moment with creativity and care.</p>
             <a class="btn btn--gold-ghost" href="about.html">Learn More About Us</a>
           </div>
-          <img src="images/ceremony/ceremony3.jpg" alt="A traditional ceremony captured by Mreva Media" loading="lazy">
+          <img src="images/brand/mreva-media.png" alt="Mreva Media logo" loading="lazy">
         </div>
       </div>
     </section>
@@ -97,7 +97,7 @@
 
           <a class="tile" href="video.html">
             <div class="tile__media">
-              <img src="images/ceremony/ceremony5.jpg" alt="Traditional ceremony filmed by Mreva Media" loading="lazy">
+              <img src="images/ceremony/ceremony4.jpg" alt="Traditional ceremony filmed by Mreva Media" loading="lazy">
             </div>
             <div class="tile__body">
               <div>
@@ -168,7 +168,7 @@
         <div class="grid grid--3" data-reveal>
           <div class="card">
             <h4>A registered business</h4>
-            <p class="muted">Mreva Holdings (Pty) Ltd — a real company with a written agreement behind your booking, not a weekend side hustle.</p>
+            <p class="muted">Mreva Holdings (Pty) Ltd is a real company with a written agreement behind your booking, not a weekend side hustle.</p>
           </div>
           <div class="card">
             <h4>Fast, reliable delivery</h4>
@@ -176,7 +176,7 @@
           </div>
           <div class="card">
             <h4>Drone coverage in-house</h4>
-            <p class="muted">Aerial photography and video from our own kit — no outsourcing, no extra crew to coordinate.</p>
+            <p class="muted">Aerial photography and video from our own kit, with no outsourcing and no extra crew to coordinate.</p>
           </div>
         </div>
       </div>
@@ -189,7 +189,7 @@
           <div>
             <p class="eyebrow">On Film</p>
             <h2>We don't just shoot stills</h2>
-            <p>Umembeso &amp; Umkhehlo ka Nozii Mkhabela — a highlight film from a recent ceremony.</p>
+            <p>Umkhehlo ka Xoliswa &amp; Mazwi, a highlight film from a recent ceremony.</p>
           </div>
           <a class="btn btn--ghost" href="video.html">More Films</a>
         </div>
@@ -198,7 +198,7 @@
              presses play, so the page stays light on mobile data. -->
         <div class="video-frame video-lazy" data-reveal
              data-video-src="videos/Umembeso &amp; Umkhehlo Ka Nozii Mkhabela_002.mp4">
-          <img src="images/ceremony/ceremony5.jpg" alt="Still from the Umembeso and Umkhehlo highlight film">
+          <img src="images/video-poster.jpg" alt="Title card from the Umkhehlo ka Xoliswa &amp; Mazwi highlight film" width="1280" height="720">
           <button class="video-lazy__play" type="button" aria-label="Play the highlight film">
             <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
               <path fill="currentColor" d="M8 5.5v13l11-6.5-11-6.5Z"/>
@@ -236,7 +236,7 @@
           <li>
             <span class="steps__n">04</span>
             <h4>Your package</h4>
-            <p>Previews within days. The full edit — USB, photobook, film — delivered on the agreed date.</p>
+            <p>Previews within days. The full edit (USB, photobook, film) delivered on the agreed date.</p>
           </li>
         </ol>
 
@@ -246,7 +246,7 @@
       </div>
     </section>
 
-    <!-- TESTIMONIALS — removed for now. The .quote styles stay in style.css,
+    <!-- TESTIMONIALS: removed for now. The .quote styles stay in style.css,
          so this section can be dropped back in once real client reviews
          are ready. -->
 
@@ -258,7 +258,7 @@
           <div>
             <p class="eyebrow">Community</p>
             <h2>Giving back</h2>
-            <p>At <strong>Mreva Media</strong> we believe in more than just capturing moments — we believe in creating them for others too.</p>
+            <p>At <strong>Mreva Media</strong> we believe in more than just capturing moments. We believe in creating them for others too.</p>
             <p>Our team has proudly donated school shoes to local children in need, as part of our mission to uplift and empower our community.</p>
           </div>
         </div>
@@ -286,9 +286,27 @@
   <script src="js/site.js"></script>
   <script src="js/gallery.js"></script>
   <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('service-worker.js').catch(() => {});
-    }
+    // The service worker caches files for offline use, which is what you want
+    // in production and the last thing you want while developing. It serves
+    // cached copies and makes your edits look like they never applied.
+    // So: register it on the live domain only, and on localhost actively tear
+    // down anything a previous visit left behind.
+    (function () {
+      if (!('serviceWorker' in navigator)) return;
+      var local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)
+                  || location.protocol === 'file:';
+
+      if (local) {
+        navigator.serviceWorker.getRegistrations()
+          .then(function (rs) { rs.forEach(function (r) { r.unregister(); }); });
+        if (window.caches) {
+          caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); });
+        }
+        return;
+      }
+
+      navigator.serviceWorker.register('service-worker.js').catch(function () {});
+    })();
   </script>
 </body>
 </html>

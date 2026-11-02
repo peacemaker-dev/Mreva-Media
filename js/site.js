@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MREVA MEDIA — Site configuration & shared chrome
+   MREVA MEDIA Site configuration & shared chrome
    --------------------------------------------------------------------------
    THIS IS THE ONLY FILE YOU EDIT TO CHANGE BUSINESS DETAILS.
    The header and footer on every page are built from the SITE object below,
@@ -82,7 +82,7 @@ const SITE = {
 const ARROW = '<svg class="arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11L11 3M11 3H5M11 3V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 /* Inline icons. They inherit the surrounding text colour, so they always match
-   the palette — no coloured brand PNGs breaking the charcoal/gold scheme. */
+   the palette, so no coloured brand PNGs breaking the charcoal/gold scheme. */
 const ICON_PATHS = {
   facebook:  '<path fill="currentColor" d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.49-3.91 3.77-3.91 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.45 2.9h-2.33V22c4.78-.76 8.44-4.92 8.44-9.94Z"/>',
   instagram: '<rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.7" fill="none"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7" fill="none"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/>',

@@ -1,9 +1,9 @@
-# Mreva Media — Website
+# Mreva Media Website
 
 Official website for **Mreva Media**, the photography, videography and drone
 business of **Mreva Holdings (Pty) Ltd**, based in Mandeni, KwaZulu-Natal.
 
-Plain HTML, CSS and JavaScript. No frameworks, no build step — open
+Plain HTML, CSS and JavaScript. No frameworks, no build step. Just open
 `index.html` with Live Server and it runs.
 
 ---
@@ -43,7 +43,7 @@ Everything visual comes from the `:root` block at the top of the stylesheet.
 
 ```css
 --bg:    #0F0F10;   /* page background */
---gold:  #D4A33C;   /* the logo gold — the only accent colour on the site */
+--gold:  #D4A33C;   /* the logo gold, the only accent colour on the site */
 --chrome:#C9CBD1;   /* the logo's silver */
 ```
 
@@ -60,7 +60,7 @@ wedding: { title: 'Wedding', dir: 'images/wedding', prefix: 'wedding', count: 14
 
 **To add photos:** save the new file into the folder following the same naming
 pattern (`wedding15.jpg`, `wedding16.jpg` …) and change `count` to the new
-total. Every grid and lightbox across the site updates automatically — you
+total. Every grid and lightbox across the site updates automatically. You
 never edit HTML to add a photo.
 
 **To add a whole new category:** add one line to `GALLERIES`, then drop
@@ -72,7 +72,7 @@ never edit HTML to add a photo.
 
 | File | Purpose |
 |---|---|
-| `index.html` | Home — hero, services, work, testimonials, giving back |
+| `index.html` | Home: hero, services, work, testimonials, giving back |
 | `services.html` | Overview of all three services |
 | `photography.html` | Photography detail + photoshoot gallery |
 | `video.html` | Videography detail + featured film |
@@ -89,7 +89,7 @@ never edit HTML to add a photo.
 
 ```
 /
-├── *.html                  all 13 pages (must stay at root — these are the live URLs)
+├── *.html                  all 13 pages (must stay at root, these are the live URLs)
 ├── css/
 │   └── style.css           the whole design system
 ├── js/
@@ -106,7 +106,7 @@ never edit HTML to add a photo.
 └── favicon.*, apple-touch-icon.png, web-app-manifest-*.png   (root by convention)
 ```
 
-`service-worker.js`, the favicons and the HTML pages have to stay at root —
+`service-worker.js`, the favicons and the HTML pages have to stay at root,
 everything else is grouped.
 
 ---
@@ -119,13 +119,13 @@ Both forms post to [FormSubmit](https://formsubmit.co) and redirect to
 
 ## Notes
 
-- Images are the heaviest part of the site. Several originals are 5–12 MB.
+- Images are the heaviest part of the site. Several originals are 5-12 MB.
   Resizing the largest ones to roughly 2000px on the long edge, at ~80% JPEG
   quality, will noticeably speed up the gallery without visible quality loss.
 - The service worker is network-first. If you ever do see a stale page while
   developing, hard-refresh (Ctrl+Shift+R) or bump `CACHE_VERSION` in
   `service-worker.js`.
-- Call-to-action bands appear only on the home page, the gallery and the FAQ —
+- Call-to-action bands appear only on the home page, the gallery and the FAQ,
   the pages that have no other button doing that job. Service and package pages
   already carry their own buttons, so they don't repeat the ask.
 

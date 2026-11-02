@@ -1,9 +1,9 @@
 /* ==========================================================================
-   MREVA MEDIA — Galleries & lightbox
+   MREVA MEDIA Galleries & lightbox
    --------------------------------------------------------------------------
    TO ADD PHOTOS: drop the new file into the folder using the same naming
    pattern (e.g. images/wedding/wedding15.jpg) and change that gallery's
-   "count" number below. Nothing else needs editing — every grid on every
+   "count" number below. Nothing else needs editing. Every grid on every
    page rebuilds itself from this list.
    ========================================================================== */
 
@@ -50,7 +50,7 @@ function renderGrids() {
 /* -------------------------------------------------------------------------
    Filter tabs
    Put <div data-gallery-tabs></div> above a grid and the tabs build
-   themselves from GALLERIES — one category shown at a time, so the page
+   themselves from GALLERIES, one category shown at a time, so the page
    loads a handful of photos instead of all 95.
    ------------------------------------------------------------------------- */
 function initGalleryTabs() {
@@ -154,7 +154,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderGrids();
   initGalleryTabs();
 
-  /* Delegated click — works for rendered and hand-written thumbnails */
+  /* Delegated click, works for rendered and hand-written thumbnails */
   document.addEventListener('click', e => {
     const img = e.target.closest('[data-gallery]');
     if (!img) return;
