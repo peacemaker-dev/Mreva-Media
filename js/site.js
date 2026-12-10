@@ -328,7 +328,7 @@ function initHeroRotation() {
 
   function schedule() {
     clearTimeout(timer);
-    if (!reducedMotion.matches && inView && !document.hidden) timer = setTimeout(advanceSlide, 6500);
+    if (!reducedMotion.matches && inView && !document.hidden) timer = setTimeout(advanceSlide, 2500);
   }
 
   async function advanceSlide() {
