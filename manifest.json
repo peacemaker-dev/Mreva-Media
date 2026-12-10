@@ -2,7 +2,7 @@
   "name": "Mreva Media",
   "short_name": "Mreva",
   "description": "Photography, videography and drone coverage in KwaZulu-Natal.",
-  "start_url": "index.html",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#121110",
   "theme_color": "#121110",

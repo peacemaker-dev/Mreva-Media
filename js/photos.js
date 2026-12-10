@@ -7,7 +7,7 @@ const PHOTO_COLLECTIONS = {
     ["dsc_1280.jpg","Wedding dress hanging from the branches of a tree"],
     ["dsc_1287.jpg","Gold bridal shoes resting on a tree stump"],
     ["dsc_1451.jpg","Bride looking out from the wedding car"],
-    ["dsc_1516.JPG","Bride holding a white bouquet outdoors"],
+    ["bridal-bouquet.jpg","Bride holding a white bouquet outdoors"],
     ["dsc_1530.jpg","Wedding party gathered outside the ceremony"],
     ["dsc_1613.jpg","Bride and groom standing together during the ceremony"],
     ["mre_4965.jpg","Wedding couple in blue and orange posed in a green field"],
@@ -259,7 +259,7 @@ const GALLERIES = Object.fromEntries(Object.entries(PHOTO_COLLECTIONS).map(
     title,
     photos: photos.map(([filename, alt]) => ({
       id: filename,
-      src: `assets/photos/${folder}/${filename}`,
+      src: `/assets/photos/${folder}/${filename}`,
       alt
     }))
   }]
@@ -272,7 +272,7 @@ function portfolioPhoto(category, filename) {
 
 const PAGE_PHOTOS = {
   homeHero: portfolioPhoto('tradditional', 'dsc_4635.jpg'),
-  weddingCover: portfolioPhoto('wedding', 'dsc_1516.JPG'),
+  weddingCover: portfolioPhoto('wedding', 'bridal-bouquet.jpg'),
   weddingPortrait: portfolioPhoto('wedding', 'dsc_1734.jpg'),
   ceremonyCover: portfolioPhoto('ceremony', 'mre_4524.jpg'),
   ceremonyAction: portfolioPhoto('ceremony', 'dsc_0469.jpg'),
@@ -283,15 +283,15 @@ const PAGE_PHOTOS = {
   portraitCover: portfolioPhoto('photoshoot', 'dsc_6771.jpg'),
   portraitDetail: portfolioPhoto('photoshoot', 'dsc_6796.jpg'),
   director: {
-    src: 'assets/photos/team/director.jpg',
+    src: '/assets/photos/team/director.jpg',
     alt: 'Simiso Mngomezulu, founder and director of Mreva Media'
   },
   community: {
-    src: 'assets/photos/editorial/donation.jpg',
+    src: '/assets/photos/editorial/donation.jpg',
     alt: 'Mreva Media donating school shoes to local learners'
   },
   filmPoster: {
-    src: 'assets/photos/editorial/video-poster.jpg',
+    src: '/assets/photos/editorial/video-poster.jpg',
     alt: ''
   }
 };

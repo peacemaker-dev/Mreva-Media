@@ -32,17 +32,17 @@ const SITE = {
   ],
 
   /* ---- Brand assets ----------------------------------------------------- */
-  logo:         'assets/brand/mreva-media-horizontal-lg.png',
-  logoFooter:   'assets/brand/mreva-media-horizontal-lg.png',
+  logo:         '/assets/brand/mreva-media-horizontal-lg.png',
+  logoFooter:   '/assets/brand/mreva-media-horizontal-lg.png',
 
   /* ---- Navigation ------------------------------------------------------- */
   nav: [
-    { label: 'Home',     href: 'index.html'     },
-    { label: 'Services', href: 'services.html'  },
-    { label: 'Gallery',  href: 'gallery.html'   },
-    { label: 'Packages', href: 'packages.html'  },
-    { label: 'About',    href: 'about.html'     },
-    { label: 'Contact',  href: 'contact.html'   }
+    { label: 'Home',     href: '/'     },
+    { label: 'Services', href: '/services'  },
+    { label: 'Gallery',  href: '/gallery'   },
+    { label: 'Packages', href: '/packages'  },
+    { label: 'About',    href: '/about'     },
+    { label: 'Contact',  href: '/contact'   }
   ],
 
   /* ---- Footer link columns ---------------------------------------------- */
@@ -50,21 +50,21 @@ const SITE = {
     {
       heading: 'Quick Links',
       items: [
-        { label: 'Home',     href: 'index.html'    },
-        { label: 'Gallery',  href: 'gallery.html'  },
-        { label: 'Packages', href: 'packages.html' },
-        { label: 'Booking',  href: 'booking.html'  },
-        { label: 'FAQs',     href: 'faq.html'      }
+        { label: 'Home',     href: '/'    },
+        { label: 'Gallery',  href: '/gallery'  },
+        { label: 'Packages', href: '/packages' },
+        { label: 'Booking',  href: '/booking'  },
+        { label: 'FAQs',     href: '/faq'      }
       ]
     },
     {
       heading: 'Services',
       items: [
-        { label: 'Photography',    href: 'photography.html' },
-        { label: 'Videography',    href: 'video.html'       },
-        { label: 'Drone Coverage', href: 'drone.html'       },
-        { label: 'All Services',   href: 'services.html'    },
-        { label: 'About Us',       href: 'about.html'       }
+        { label: 'Photography',    href: '/photography' },
+        { label: 'Videography',    href: '/video'       },
+        { label: 'Drone Coverage', href: '/drone'       },
+        { label: 'All Services',   href: '/services'    },
+        { label: 'About Us',       href: '/about'       }
       ]
     }
   ],
@@ -106,7 +106,7 @@ function buildHeader() {
   const host = document.querySelector('[data-site-header]');
   if (!host) return;
 
-  const current = location.pathname.split('/').pop() || 'index.html';
+  const current = location.pathname.replace(/\/+$/, '').replace(/\/index\.html$/, '').replace(/\.html$/, '') || '/';
 
   const links = SITE.nav.map(item => {
     const active = item.href === current ? ' aria-current="page"' : '';
@@ -116,15 +116,15 @@ function buildHeader() {
   host.className = 'site-header';
   host.innerHTML = `
     <div class="wrap">
-      <a class="brand" href="index.html" aria-label="${SITE.brand} home">
+      <a class="brand" href="/" aria-label="${SITE.brand} home">
         <img src="${SITE.logo}" alt="${SITE.brand}" width="1207" height="360" decoding="async">
       </a>
       <nav class="nav" id="primaryNav">
         ${links}
-        <a class="btn btn--solid" href="booking.html">Book a Shoot ${ARROW}</a>
+        <a class="btn btn--solid" href="/booking">Book a Shoot ${ARROW}</a>
       </nav>
       <div class="nav-actions">
-        <a class="btn btn--gold-ghost btn--sm" href="booking.html">Book a Shoot</a>
+        <a class="btn btn--gold-ghost btn--sm" href="/booking">Book a Shoot</a>
         <button class="nav-toggle" id="navToggle" aria-expanded="false"
                 aria-controls="primaryNav" aria-label="Open menu">
           <span></span><span></span><span></span>
@@ -206,8 +206,8 @@ function buildFooter() {
         <p>&copy; <span data-year></span> ${SITE.legalName}, trading as ${SITE.tradingAs}.
            Reg No. ${SITE.regNumber}. All rights reserved.</p>
         <nav>
-          <a href="booking.html#terms">Terms &amp; Conditions</a>
-          <a href="privacy.html">Privacy Policy</a>
+          <a href="/booking#terms">Terms &amp; Conditions</a>
+          <a href="/privacy">Privacy Policy</a>
           <a href="${SITE.developerUrl}" target="_blank" rel="noopener">Built by ${SITE.developer}</a>
         </nav>
       </div>
