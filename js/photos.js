@@ -7,7 +7,7 @@ const PHOTO_COLLECTIONS = {
     ["dsc_1280.jpg","Wedding dress hanging from the branches of a tree"],
     ["dsc_1287.jpg","Gold bridal shoes resting on a tree stump"],
     ["dsc_1451.jpg","Bride looking out from the wedding car"],
-    ["dsc_1516.jpg","Bride holding a white bouquet outdoors"],
+    ["dsc_1516.JPG","Bride holding a white bouquet outdoors"],
     ["dsc_1530.jpg","Wedding party gathered outside the ceremony"],
     ["dsc_1613.jpg","Bride and groom standing together during the ceremony"],
     ["mre_4965.jpg","Wedding couple in blue and orange posed in a green field"],
@@ -272,7 +272,7 @@ function portfolioPhoto(category, filename) {
 
 const PAGE_PHOTOS = {
   homeHero: portfolioPhoto('tradditional', 'dsc_4635.jpg'),
-  weddingCover: portfolioPhoto('wedding', 'dsc_1516.jpg'),
+  weddingCover: portfolioPhoto('wedding', 'dsc_1516.JPG'),
   weddingPortrait: portfolioPhoto('wedding', 'dsc_1734.jpg'),
   ceremonyCover: portfolioPhoto('ceremony', 'mre_4524.jpg'),
   ceremonyAction: portfolioPhoto('ceremony', 'dsc_0469.jpg'),

@@ -28,7 +28,7 @@ function makeThumbnail(category, photo) {
   image.loading = 'lazy';
   image.decoding = 'async';
   image.addEventListener('error', () => { image.src = photo.src; }, { once: true });
-  image.src = photo.src.replace('assets/photos/', 'assets/thumbnails/');
+  image.src = photo.src.replace('assets/photos/', 'assets/thumbnails/').toLowerCase();
   button.appendChild(image);
   return button;
 }
