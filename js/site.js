@@ -38,11 +38,11 @@ const SITE = {
   /* ---- Navigation ------------------------------------------------------- */
   nav: [
     { label: 'Home',     href: '/'     },
-    { label: 'Services', href: '/services'  },
-    { label: 'Gallery',  href: '/gallery'   },
-    { label: 'Packages', href: '/packages'  },
-    { label: 'About',    href: '/about'     },
-    { label: 'Contact',  href: '/contact'   }
+    { label: 'Services', href: '/services/'  },
+    { label: 'Gallery',  href: '/gallery/'   },
+    { label: 'Packages', href: '/packages/'  },
+    { label: 'About',    href: '/about/'     },
+    { label: 'Contact',  href: '/contact/'   }
   ],
 
   /* ---- Footer link columns ---------------------------------------------- */
@@ -51,20 +51,20 @@ const SITE = {
       heading: 'Quick Links',
       items: [
         { label: 'Home',     href: '/'    },
-        { label: 'Gallery',  href: '/gallery'  },
-        { label: 'Packages', href: '/packages' },
-        { label: 'Booking',  href: '/booking'  },
-        { label: 'FAQs',     href: '/faq'      }
+        { label: 'Gallery',  href: '/gallery/'  },
+        { label: 'Packages', href: '/packages/' },
+        { label: 'Booking',  href: '/booking/'  },
+        { label: 'FAQs',     href: '/faq/'      }
       ]
     },
     {
       heading: 'Services',
       items: [
-        { label: 'Photography',    href: '/photography' },
-        { label: 'Videography',    href: '/video'       },
-        { label: 'Drone Coverage', href: '/drone'       },
-        { label: 'All Services',   href: '/services'    },
-        { label: 'About Us',       href: '/about'       }
+        { label: 'Photography',    href: '/photography/' },
+        { label: 'Videography',    href: '/video/'       },
+        { label: 'Drone Coverage', href: '/drone/'       },
+        { label: 'All Services',   href: '/services/'    },
+        { label: 'About Us',       href: '/about/'       }
       ]
     }
   ],
@@ -109,7 +109,7 @@ function buildHeader() {
   const current = location.pathname.replace(/\/+$/, '').replace(/\/index\.html$/, '').replace(/\.html$/, '') || '/';
 
   const links = SITE.nav.map(item => {
-    const active = item.href === current ? ' aria-current="page"' : '';
+    const active = (item.href.replace(/\/$/, '') || '/') === current ? ' aria-current="page"' : '';
     return `<a href="${item.href}"${active}>${item.label}</a>`;
   }).join('');
 
@@ -121,10 +121,10 @@ function buildHeader() {
       </a>
       <nav class="nav" id="primaryNav">
         ${links}
-        <a class="btn btn--solid" href="/booking">Book a Shoot ${ARROW}</a>
+        <a class="btn btn--solid" href="/booking/">Book a Shoot ${ARROW}</a>
       </nav>
       <div class="nav-actions">
-        <a class="btn btn--gold-ghost btn--sm" href="/booking">Book a Shoot</a>
+        <a class="btn btn--gold-ghost btn--sm" href="/booking/">Book a Shoot</a>
         <button class="nav-toggle" id="navToggle" aria-expanded="false"
                 aria-controls="primaryNav" aria-label="Open menu">
           <span></span><span></span><span></span>
@@ -206,8 +206,8 @@ function buildFooter() {
         <p>&copy; <span data-year></span> ${SITE.legalName}, trading as ${SITE.tradingAs}.
            Reg No. ${SITE.regNumber}. All rights reserved.</p>
         <nav>
-          <a href="/booking#terms">Terms &amp; Conditions</a>
-          <a href="/privacy">Privacy Policy</a>
+          <a href="/booking/#terms">Terms &amp; Conditions</a>
+          <a href="/privacy/">Privacy Policy</a>
           <a href="${SITE.developerUrl}" target="_blank" rel="noopener">Built by ${SITE.developer}</a>
         </nav>
       </div>

@@ -66,21 +66,21 @@ small: charcoal, one gold, one chrome, and neutral text. Nothing else.
 | File | Purpose |
 |---|---|
 | `index.html` | Home: rotating photo hero, portfolio showcase, services and booking |
-| `services.html` | Overview of all three services |
-| `photography.html` | Photography detail + photoshoot gallery |
-| `video.html` | Videography detail + featured film |
-| `drone.html` | Drone detail + aerial gallery |
-| `gallery.html` | Full portfolio and category filters |
-| `packages.html` | Basic / Standard / Premium |
-| `booking.html` | Booking form + full Terms & Conditions |
-| `contact.html` | Contact details + enquiry form |
-| `faq.html` | Frequently asked questions |
-| `privacy.html` | Privacy policy |
-| `thank-you.html` | Post-submission confirmation |
+| `services/index.html` | Overview of all three services |
+| `photography/index.html` | Photography detail + photoshoot gallery |
+| `video/index.html` | Videography detail + featured film |
+| `drone/index.html` | Drone detail + aerial gallery |
+| `gallery/index.html` | Full portfolio and category filters |
+| `packages/index.html` | Basic / Standard / Premium |
+| `booking/index.html` | Booking form + full Terms & Conditions |
+| `contact/index.html` | Contact details + enquiry form |
+| `faq/index.html` | Frequently asked questions |
+| `privacy/index.html` | Privacy policy |
+| `thank-you/index.html` | Post-submission confirmation |
 
 ## Folder structure
 
-- Root HTML files contain the 13 live pages.
+- The homepage is at the root. Each other route has an index file in its own folder. Legacy .html URLs redirect to these routes.
 - `css/style.css` contains the shared design.
 - `js/site.js` manages business details and shared components.
 - `js/photos.js` manages photo paths, categories and descriptions.
@@ -91,8 +91,8 @@ small: charcoal, one gold, one chrome, and neutral text. Nothing else.
 ## Forms
 
 Both forms post to [FormSubmit](https://formsubmit.co) and redirect to
-`thank-you.html`. To change the receiving inbox, edit the `action` URL on
-`booking.html` and `contact.html`.
+`thank-you/index.html`. To change the receiving inbox, edit the `action` URL on
+`booking/index.html` and `contact/index.html`.
 
 ## Notes
 
