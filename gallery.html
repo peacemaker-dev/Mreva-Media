@@ -11,19 +11,29 @@
 
   <meta property="og:title" content="Gallery | Mreva Media Highlights">
   <meta property="og:description" content="See what we've captured, from weddings to cultural events, our gallery speaks for itself.">
-  <meta property="og:image" content="https://mrevamedia.co.za/images/og-thumbnail.jpg">
-  <meta property="og:url" content="https://mrevamedia.co.za/gallery.html">
+  <meta property="og:image" content="https://www.mrevamedia.co.za/assets/brand/mreva-media-og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="628">
+  <meta property="og:image:alt" content="Mreva Media logo beside a photograph of a couple in traditional attire at sunset.">
+  <meta property="og:url" content="https://www.mrevamedia.co.za/gallery.html">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mreva Media">
+  <meta property="og:locale" content="en_ZA">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://www.mrevamedia.co.za/gallery.html">
 
-  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
-  <link rel="shortcut icon" href="/favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#0F0F10">
+  <link rel="icon" type="image/png" href="/favicon-96x96.png?v=2" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" sizes="any">
+  <link rel="shortcut icon" href="/favicon.ico?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+  <link rel="manifest" href="/site.webmanifest?v=2">
+  <meta name="theme-color" content="#121110">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -34,27 +44,24 @@
 
     <section class="page-hero">
       <div class="page-hero__media">
-        <img src="images/wedding/wedding8.jpg" alt="Beach wedding photographed by Mreva Media">
+        <img data-photo="homeHero">
       </div>
       <div class="wrap">
         <p class="eyebrow">Portfolio</p>
-        <h1>Captured with <span class="accent">heart</span>, shared with you</h1>
-        <p>Explore our creative lens, where passion, culture and professionalism meet.</p>
+        <h1>Photography <span class="accent">portfolio</span></h1>
+        <p>Weddings, portraits, celebrations and aerial photography from Mreva Media.</p>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section portfolio-section" aria-label="Browse photography">
       <div class="wrap">
-        <div class="section-head" data-reveal>
-          <p class="eyebrow">Browse</p>
-          <h2>Pick a moment</h2>
-          <p>Click any image to open it full size, then use the arrows, swipe, or your keyboard to move through the set.</p>
-        </div>
-
-        <!-- Tabs build themselves from the GALLERIES list in js/gallery.js -->
         <div data-gallery-tabs></div>
 
-        <div class="gallery-grid gallery-grid--feature" data-gallery-grid="wedding"></div>
+        <div class="gallery-grid gallery-grid--portfolio" data-gallery-grid="all" data-gallery-page-size="24"></div>
+        <div class="gallery-pagination">
+          <p data-gallery-count role="status"></p>
+          <button type="button" class="btn btn--gold-ghost" data-gallery-more hidden>Load more photos</button>
+        </div>
       </div>
     </section>
 
@@ -71,6 +78,7 @@
   </main>
 
   <footer data-site-footer></footer>
+  <script src="js/photos.js"></script>
   <script src="js/site.js"></script>
   <script src="js/gallery.js"></script>
 </body>

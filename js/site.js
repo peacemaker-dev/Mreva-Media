@@ -32,8 +32,8 @@ const SITE = {
   ],
 
   /* ---- Brand assets ----------------------------------------------------- */
-  logo:         'images/brand/mreva-media-horizontal.png',
-  logoFooter:   'images/brand/mreva-media-horizontal.png',
+  logo:         'assets/brand/mreva-media-horizontal-lg.png',
+  logoFooter:   'assets/brand/mreva-media-horizontal-lg.png',
 
   /* ---- Navigation ------------------------------------------------------- */
   nav: [
@@ -117,7 +117,7 @@ function buildHeader() {
   host.innerHTML = `
     <div class="wrap">
       <a class="brand" href="index.html" aria-label="${SITE.brand} home">
-        <img src="${SITE.logo}" alt="${SITE.brand}" width="520" height="155">
+        <img src="${SITE.logo}" alt="${SITE.brand}" width="1207" height="360" decoding="async">
       </a>
       <nav class="nav" id="primaryNav">
         ${links}
@@ -135,19 +135,30 @@ function buildHeader() {
   const toggle = host.querySelector('#navToggle');
   const nav    = host.querySelector('#primaryNav');
 
-  toggle.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') === 'true';
-    toggle.setAttribute('aria-expanded', String(!open));
-    toggle.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
-    nav.classList.toggle('is-open', !open);
-    document.body.classList.toggle('nav-open', !open);
-  });
+  function setMenuOpen(open) {
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    nav.classList.toggle('is-open', open);
+    host.classList.toggle('is-menu-open', open);
+    document.body.classList.toggle('nav-open', open);
+    if (open) {
+      nav.scrollTop = 0;
+      nav.querySelector('a').focus({ preventScroll: true });
+    }
+  }
 
+  toggle.addEventListener('click', () => setMenuOpen(!nav.classList.contains('is-open')));
   nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    toggle.setAttribute('aria-expanded', 'false');
-    nav.classList.remove('is-open');
-    document.body.classList.remove('nav-open');
+    if (nav.classList.contains('is-open')) setMenuOpen(false);
   }));
+  host.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !nav.classList.contains('is-open')) return;
+    setMenuOpen(false);
+    toggle.focus();
+  });
+  window.matchMedia('(min-width: 921px)').addEventListener('change', event => {
+    if (event.matches && nav.classList.contains('is-open')) setMenuOpen(false);
+  });
 
   const onScroll = () => host.classList.toggle('is-stuck', window.scrollY > 24);
   onScroll();
@@ -175,7 +186,7 @@ function buildFooter() {
     <div class="wrap">
       <div class="footer-grid">
         <div class="footer-brand">
-          <img src="${SITE.logoFooter}" alt="${SITE.brand}" width="520" height="155" loading="lazy">
+          <img src="${SITE.logoFooter}" alt="${SITE.brand}" width="1207" height="360" loading="lazy" decoding="async">
           <p class="holdings">${SITE.parentLine}</p>
           <p>${SITE.tagline}</p>
           <div class="socials">${socials}</div>
@@ -296,6 +307,61 @@ function initLazyVideo() {
 }
 
 /* ---- Boot ---------------------------------------------------------------- */
+function initHeroRotation() {
+  const hero = document.querySelector('[data-photo-rotation]');
+  if (!hero) return;
+
+  const slides = HERO_PHOTOS.map(([category, id, position]) => ({
+    photo: portfolioPhoto(category, id), position
+  })).filter(slide => slide.photo);
+  if (slides.length < 2) return;
+
+  const images = [...hero.querySelectorAll('.hero__media img')];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let index = 0;
+  let imageIndex = 0;
+  let timer;
+  let inView = true;
+
+  images[0].classList.add('is-active');
+  images[0].style.objectPosition = slides[0].position;
+
+  function schedule() {
+    clearTimeout(timer);
+    if (!reducedMotion.matches && inView && !document.hidden) timer = setTimeout(advanceSlide, 6500);
+  }
+
+  async function advanceSlide() {
+    clearTimeout(timer);
+    index = (index + 1) % slides.length;
+    const { photo, position } = slides[index];
+    const next = images[1 - imageIndex];
+    next.src = photo.src;
+    next.style.objectPosition = position;
+    try {
+      await next.decode();
+      next.hidden = false;
+      next.classList.add('is-active');
+      images[imageIndex].classList.remove('is-active');
+      imageIndex = 1 - imageIndex;
+    } catch {
+      // Keep the current photograph visible if a slide cannot be loaded.
+    }
+    schedule();
+  }
+
+  reducedMotion.addEventListener('change', schedule);
+  document.addEventListener('visibilitychange', schedule);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      schedule();
+    });
+    observer.observe(hero);
+  }
+  schedule();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   buildHeader();
   buildFooter();
@@ -303,4 +369,5 @@ document.addEventListener('DOMContentLoaded', () => {
   fillTokens();
   initReveal();
   initLazyVideo();
+  initHeroRotation();
 });

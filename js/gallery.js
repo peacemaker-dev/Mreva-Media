@@ -1,57 +1,55 @@
-/* ==========================================================================
-   MREVA MEDIA Galleries & lightbox
-   --------------------------------------------------------------------------
-   TO ADD PHOTOS: drop the new file into the folder using the same naming
-   pattern (e.g. images/wedding/wedding15.jpg) and change that gallery's
-   "count" number below. Nothing else needs editing. Every grid on every
-   page rebuilds itself from this list.
-   ========================================================================== */
+/* Mreva Media gallery filters and lightbox. Photo data lives in photos.js. */
 
-/* The order here is the order the gallery filter tabs appear in. */
-const GALLERIES = {
-  wedding:     { title: 'Weddings',    dir: 'images/wedding',     prefix: 'wedding',     count: 14, ext: 'jpg' },
-  ceremony:    { title: 'Ceremonies',  dir: 'images/ceremony',    prefix: 'ceremony',    count: 12, ext: 'jpg' },
-  tradditional:{ title: 'Traditional', dir: 'images/tradditional',prefix: 'tradditional',count: 18, ext: 'jpg' },
-  graduation:  { title: 'Graduations', dir: 'images/graduation',  prefix: 'grad',        count: 17, ext: 'jpg' },
-  photoshoot:  { title: 'Portraits',   dir: 'images/photoshoot',  prefix: 'photoshoot',  count: 28, ext: 'jpg' },
-  drone:       { title: 'Aerial',      dir: 'images/drone',       prefix: 'drone',       count: 6,  ext: 'jpg' }
-};
-
-/* Build the full list of file paths for a gallery */
-function galleryPaths(key) {
-  const g = GALLERIES[key];
-  if (!g) return [];
-  return Array.from({ length: g.count },
-    (_, i) => `${g.dir}/${g.prefix}${i + 1}.${g.ext}`);
-}
-
-/* -------------------------------------------------------------------------
-   Grid rendering
-   Any element with data-gallery-grid="wedding" is filled automatically.
-   Optional: data-limit="6" to show only the first N images.
-   ------------------------------------------------------------------------- */
 function renderGrid(host) {
   const key   = host.dataset.galleryGrid;
   const limit = parseInt(host.dataset.limit, 10);
-  const paths = galleryPaths(key);
-  const shown = Number.isFinite(limit) ? paths.slice(0, limit) : paths;
-  const label = GALLERIES[key] ? GALLERIES[key].title : key;
+  const photos = GALLERIES[key]?.photos ?? [];
+  const shown = Number.isFinite(limit) ? photos.slice(0, limit) : photos;
+  host.replaceChildren(...shown.map(photo => makeThumbnail(key, photo)));
+}
 
-  host.innerHTML = shown.map((src, i) => `
-    <img src="${src}" alt="${label} photography by Mreva Media"
-         loading="lazy" decoding="async"
-         data-gallery="${key}" data-index="${i}">`).join('');
+function filteredPhotos(key) {
+  if (key !== 'all') return (GALLERIES[key]?.photos ?? []).map(photo => ({ ...photo, category: key }));
+
+  const collections = Object.keys(GALLERIES).map(filteredPhotos);
+  return Array.from({ length: Math.max(...collections.map(photos => photos.length)) },
+    (_, index) => collections.flatMap(photos => photos[index] ? [photos[index]] : [])
+  ).flat();
+}
+
+function makeThumbnail(category, photo) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'photo-trigger';
+  button.dataset.gallery = category;
+  button.dataset.photoId = photo.id;
+  const image = document.createElement('img');
+  image.alt = photo.alt;
+  image.loading = 'lazy';
+  image.decoding = 'async';
+  image.addEventListener('error', () => { image.src = photo.src; }, { once: true });
+  image.src = photo.src.replace('assets/photos/', 'assets/thumbnails/');
+  button.appendChild(image);
+  return button;
+}
+
+function renderFeaturedPhotos() {
+  const host = document.querySelector('[data-featured-photos]');
+  if (!host) return;
+  for (const [category, id] of FEATURED_PHOTOS) {
+    const photo = portfolioPhoto(category, id);
+    if (photo) host.appendChild(makeThumbnail(category, photo));
+  }
 }
 
 function renderGrids() {
-  document.querySelectorAll('[data-gallery-grid]').forEach(renderGrid);
+  document.querySelectorAll('[data-gallery-grid]:not([data-gallery-page-size])').forEach(renderGrid);
 }
 
 /* -------------------------------------------------------------------------
    Filter tabs
    Put <div data-gallery-tabs></div> above a grid and the tabs build
-   themselves from GALLERIES, one category shown at a time, so the page
-   loads a handful of photos instead of all 95.
+   themselves from GALLERIES, one category shown at a time.
    ------------------------------------------------------------------------- */
 function initGalleryTabs() {
   const bar = document.querySelector('[data-gallery-tabs]');
@@ -60,23 +58,52 @@ function initGalleryTabs() {
   const grid = document.querySelector('[data-gallery-grid]');
   if (!grid) return;
 
-  const keys = Object.keys(GALLERIES);
+  const keys = ['all', ...Object.keys(GALLERIES).filter(key => GALLERIES[key].photos.length)];
+  const category = new URLSearchParams(location.search).get('category');
+  if (keys.includes(category)) grid.dataset.galleryGrid = category;
+  const more = document.querySelector('[data-gallery-more]');
+  const count = document.querySelector('[data-gallery-count]');
+  const pageSize = Number(grid.dataset.galleryPageSize);
+  let photos;
+  let shown;
+
+  function showMore() {
+    const batch = photos.slice(shown, shown + pageSize);
+    grid.append(...batch.map(photo => makeThumbnail(photo.category, photo)));
+    shown += batch.length;
+    count.textContent = `${shown} of ${photos.length} photos`;
+    more.hidden = shown >= photos.length;
+  }
+
+  function changeCategory(key) {
+    grid.dataset.galleryGrid = key;
+    photos = filteredPhotos(key);
+    shown = 0;
+    grid.replaceChildren();
+    showMore();
+  }
   bar.className = 'gallery-tabs';
-  bar.setAttribute('role', 'tablist');
+  bar.setAttribute('role', 'group');
+  bar.setAttribute('aria-label', 'Filter portfolio by category');
   bar.innerHTML = keys.map(k => `
-    <button type="button" role="tab" data-key="${k}"
-            aria-selected="${k === grid.dataset.galleryGrid}">
-      ${GALLERIES[k].title}
+    <button type="button" data-key="${k}"
+            aria-pressed="${k === grid.dataset.galleryGrid}">
+      ${k === 'all' ? 'All Photos' : GALLERIES[k].title}
     </button>`).join('');
 
   bar.addEventListener('click', e => {
     const btn = e.target.closest('button[data-key]');
     if (!btn) return;
     bar.querySelectorAll('button').forEach(b =>
-      b.setAttribute('aria-selected', String(b === btn)));
-    grid.dataset.galleryGrid = btn.dataset.key;
-    renderGrid(grid);
+      b.setAttribute('aria-pressed', String(b === btn)));
+    changeCategory(btn.dataset.key);
   });
+  more.addEventListener('click', () => {
+    const firstNewIndex = shown;
+    showMore();
+    grid.children[firstNewIndex]?.focus();
+  });
+  changeCategory(grid.dataset.galleryGrid);
 }
 
 /* -------------------------------------------------------------------------
@@ -85,6 +112,7 @@ function initGalleryTabs() {
 let lbList = [];
 let lbIndex = 0;
 let lbEl = null;
+let lbTrigger = null;
 
 function ensureLightbox() {
   if (lbEl) return lbEl;
@@ -119,10 +147,13 @@ function ensureLightbox() {
   return lbEl;
 }
 
-function openLightbox(key, index) {
-  lbList = galleryPaths(key);
-  if (!lbList.length) return;
-  lbIndex = index;
+function openLightbox(trigger) {
+  const grid = trigger.closest('[data-gallery-page-size]');
+  lbList = filteredPhotos(grid?.dataset.galleryGrid ?? trigger.dataset.gallery);
+  lbIndex = lbList.findIndex(photo =>
+    photo.category === trigger.dataset.gallery && photo.id === trigger.dataset.photoId);
+  if (lbIndex < 0) return;
+  lbTrigger = trigger;
   ensureLightbox();
   paint();
   lbEl.classList.add('is-open');
@@ -131,9 +162,10 @@ function openLightbox(key, index) {
 }
 
 function closeLightbox() {
-  if (!lbEl) return;
+  if (!lbEl?.classList.contains('is-open')) return;
   lbEl.classList.remove('is-open');
   document.body.classList.remove('nav-open');
+  lbTrigger?.focus();
 }
 
 function step(dir) {
@@ -143,7 +175,9 @@ function step(dir) {
 }
 
 function paint() {
-  lbEl.querySelector('img').src = lbList[lbIndex];
+  const image = lbEl.querySelector('img');
+  image.src = lbList[lbIndex].src;
+  image.alt = lbList[lbIndex].alt;
   lbEl.querySelector('.lightbox__count').textContent = `${lbIndex + 1} / ${lbList.length}`;
 }
 
@@ -152,17 +186,24 @@ function paint() {
    ------------------------------------------------------------------------- */
 document.addEventListener('DOMContentLoaded', () => {
   renderGrids();
+  renderFeaturedPhotos();
   initGalleryTabs();
 
-  /* Delegated click, works for rendered and hand-written thumbnails */
   document.addEventListener('click', e => {
-    const img = e.target.closest('[data-gallery]');
-    if (!img) return;
-    openLightbox(img.dataset.gallery, parseInt(img.dataset.index, 10) || 0);
+    const trigger = e.target.closest('[data-gallery][data-photo-id]');
+    if (trigger) openLightbox(trigger);
   });
 
   document.addEventListener('keydown', e => {
     if (!lbEl || !lbEl.classList.contains('is-open')) return;
+    if (e.key === 'Tab') {
+      const controls = [...lbEl.querySelectorAll('button')];
+      const edge = e.shiftKey ? controls[0] : controls.at(-1);
+      if (document.activeElement === edge) {
+        e.preventDefault();
+        (e.shiftKey ? controls.at(-1) : controls[0]).focus();
+      }
+    }
     if (e.key === 'Escape')     closeLightbox();
     if (e.key === 'ArrowRight') step(1);
     if (e.key === 'ArrowLeft')  step(-1);

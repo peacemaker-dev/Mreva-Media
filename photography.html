@@ -11,19 +11,29 @@
 
   <meta property="og:title" content="Photography Services | Mreva Media">
   <meta property="og:description" content="Book premium photography services tailored for your special occasions.">
-  <meta property="og:image" content="https://mrevamedia.co.za/images/og-thumbnail.jpg">
-  <meta property="og:url" content="https://mrevamedia.co.za/photography.html">
+  <meta property="og:image" content="https://www.mrevamedia.co.za/assets/brand/mreva-media-og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="628">
+  <meta property="og:image:alt" content="Mreva Media logo beside a photograph of a couple in traditional attire at sunset.">
+  <meta property="og:url" content="https://www.mrevamedia.co.za/photography.html">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mreva Media">
+  <meta property="og:locale" content="en_ZA">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://www.mrevamedia.co.za/photography.html">
 
-  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
-  <link rel="shortcut icon" href="/favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#0F0F10">
+  <link rel="icon" type="image/png" href="/favicon-96x96.png?v=2" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" sizes="any">
+  <link rel="shortcut icon" href="/favicon.ico?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+  <link rel="manifest" href="/site.webmanifest?v=2">
+  <meta name="theme-color" content="#121110">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -34,7 +44,7 @@
 
     <section class="page-hero">
       <div class="page-hero__media">
-        <img src="images/wedding/wedding1.jpg" alt="Bridal portrait photographed by Mreva Media">
+        <img data-photo="weddingCover">
       </div>
       <div class="wrap">
         <p class="eyebrow">Service</p>
@@ -43,17 +53,17 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section section--light">
       <div class="wrap">
         <div class="section-head section-head--split" data-reveal>
           <div>
             <p class="eyebrow">Recent Work</p>
-            <h2>Photoshoot moments</h2>
+            <h2>Photoshoots</h2>
             <p>Click any image to open the full gallery.</p>
           </div>
-          <a class="btn btn--ghost" href="gallery.html">View Full Gallery</a>
+          <a class="btn btn--ghost" href="gallery.html?category=sessions">View All Photoshoots</a>
         </div>
-        <div class="gallery-grid" data-gallery-grid="photoshoot" data-limit="6" data-reveal></div>
+        <div class="gallery-grid" data-gallery-grid="sessions" data-limit="6" data-reveal></div>
       </div>
     </section>
 
@@ -75,7 +85,7 @@
               <a class="btn btn--ghost" href="packages.html">See Packages</a>
             </div>
           </div>
-          <img src="images/photoshoot/photoshoot5.jpg" alt="Portrait photography by Mreva Media" loading="lazy">
+          <img data-photo="portraitDetail" loading="lazy">
         </div>
       </div>
     </section>
@@ -84,6 +94,7 @@
   </main>
 
   <footer data-site-footer></footer>
+  <script src="js/photos.js"></script>
   <script src="js/site.js"></script>
   <script src="js/gallery.js"></script>
 </body>

@@ -11,18 +11,22 @@
 
   <meta property="og:title" content="Thank You | Mreva Media">
   <meta property="og:description" content="We're excited to capture your moments. Thank you for booking with Mreva Media.">
-  <meta property="og:url" content="https://mrevamedia.co.za/thank-you.html">
+  <meta property="og:url" content="https://www.mrevamedia.co.za/thank-you.html">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mreva Media">
+  <meta property="og:locale" content="en_ZA">
 
-  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
-  <link rel="shortcut icon" href="/favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#0F0F10">
+  <link rel="icon" type="image/png" href="/favicon-96x96.png?v=2" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" sizes="any">
+  <link rel="shortcut icon" href="/favicon.ico?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+  <link rel="manifest" href="/site.webmanifest?v=2">
+  <meta name="theme-color" content="#121110">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -33,7 +37,7 @@
 
     <section class="page-hero">
       <div class="page-hero__media">
-        <img src="images/wedding/wedding8.jpg" alt="">
+        <img data-photo="homeHero">
       </div>
       <div class="wrap">
         <p class="eyebrow">Received</p>
@@ -50,21 +54,21 @@
       <div class="wrap">
         <div class="grid grid--3" data-reveal>
           <a class="tile" href="services.html">
-            <div class="tile__media"><img src="images/wedding/wedding1.jpg" alt="" loading="lazy"></div>
+            <div class="tile__media"><img data-photo="weddingCover" loading="lazy"></div>
             <div class="tile__body">
               <div><h3>Explore Our Services</h3><p>Photography, video and drone</p></div>
             </div>
             <span class="tile__rule"></span>
           </a>
           <a class="tile" href="gallery.html">
-            <div class="tile__media"><img src="images/ceremony/ceremony1.jpg" alt="" loading="lazy"></div>
+            <div class="tile__media"><img data-photo="ceremonyCover" loading="lazy"></div>
             <div class="tile__body">
               <div><h3>Browse the Gallery</h3><p>See our recent work</p></div>
             </div>
             <span class="tile__rule"></span>
           </a>
           <a class="tile" href="faq.html">
-            <div class="tile__media"><img src="images/photoshoot/photoshoot1.jpg" alt="" loading="lazy"></div>
+            <div class="tile__media"><img data-photo="portraitCover" loading="lazy"></div>
             <div class="tile__body">
               <div><h3>Read the FAQs</h3><p>Deposits, timing and delivery</p></div>
             </div>
@@ -77,6 +81,7 @@
   </main>
 
   <footer data-site-footer></footer>
+  <script src="js/photos.js"></script>
   <script src="js/site.js"></script>
 </body>
 </html>

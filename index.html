@@ -15,24 +15,32 @@
   <meta property="og:title" content="Mreva Media | Photography, Videography &amp; Drone Services">
   <meta property="og:description"
     content="Capture life's biggest moments with Mreva Media: professional, elegant and unforgettable visual content.">
-  <meta property="og:image" content="https://mrevamedia.co.za/images/og-thumbnail.jpg">
-  <meta property="og:url" content="https://mrevamedia.co.za/">
+  <meta property="og:image" content="https://www.mrevamedia.co.za/assets/brand/mreva-media-og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="628">
+  <meta property="og:image:alt" content="Mreva Media logo beside a photograph of a couple in traditional attire at sunset.">
+  <meta property="og:url" content="https://www.mrevamedia.co.za/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mreva Media">
+  <meta property="og:locale" content="en_ZA">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://www.mrevamedia.co.za/">
 
-  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
-  <link rel="shortcut icon" href="/favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#0F0F10">
+  <link rel="icon" type="image/png" href="/favicon-96x96.png?v=2" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" sizes="any">
+  <link rel="shortcut icon" href="/favicon.ico?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+  <link rel="manifest" href="/site.webmanifest?v=2">
+  <meta name="theme-color" content="#121110">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Mreva Media">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="css/style.css">
 
   <meta name="google-site-verification" content="RoUtxNRuAgWxgMXBL2r0LtS6sSeAVjiljtGo44MsxEE">
@@ -45,20 +53,16 @@
   <main id="main">
 
     <!-- HERO -->
-    <section class="hero">
-      <div class="hero__media">
-        <img src="images/hero-bg.jpg" alt="A beachfront wedding ceremony set up by Mreva Media in KwaZulu-Natal"
-          fetchpriority="high">
+    <section class="hero" data-photo-rotation>
+      <div class="hero__media" aria-hidden="true">
+        <img src="assets/photos/traditional/dsc_4635.jpg" alt="" fetchpriority="high" decoding="async">
+        <img alt="" hidden>
       </div>
-      <div class="hero__bar hero__bar--top" aria-hidden="true"></div>
-      <div class="hero__bar hero__bar--bottom" aria-hidden="true"></div>
       <div class="wrap hero__wrap">
-        <p class="hero__code" aria-hidden="true">00:00:24:07</p>
+        <p class="eyebrow">Photography · Film · Aerial</p>
         <div class="hero__inner">
-          <h1>Your day, shot the way film deserves to be.<span class="accent">Weddings. Graduations. Culture.
-              KwaZulu-Natal.</span></h1>
-          <p>Mreva Media brings cinematic photography, videography and aerial coverage to the celebrations your family
-            will replay for decades.</p>
+          <h1>Celebrations worth <span class="accent">remembering.</span></h1>
+          <p>Wedding, graduation and traditional ceremony coverage from Mandeni, KwaZulu-Natal.</p>
           <div class="btn-row">
             <a class="btn btn--solid" href="booking.html">Book Your Session</a>
             <a class="btn btn--ghost" href="gallery.html">View Gallery</a>
@@ -67,12 +71,32 @@
       </div>
     </section>
 
+    <!-- WORK -->
+    <section class="section portfolio-section" aria-labelledby="homepage-work">
+      <div class="wrap">
+        <div class="section-head section-head--split" data-reveal>
+          <div>
+            <h2 id="homepage-work">The portfolio</h2>
+            <p>Weddings, traditional celebrations, graduations, portraits, events and aerial work across KwaZulu-Natal.</p>
+          </div>
+          <a class="btn btn--ghost" href="gallery.html">View Full Gallery</a>
+        </div>
+
+        <div class="showcase-grid" data-featured-photos data-reveal></div>
+
+        <div class="stats" style="margin-top:2.5rem" data-reveal>
+          <div><b>100+</b><span>Happy Clients</span></div>
+          <div><b>1000+</b><span>Shots Delivered</span></div>
+          <div><b>5+</b><span>Years of Storytelling</span></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ABOUT -->
     <section class="section">
       <div class="wrap">
-        <div class="split" data-reveal>
+        <div class="split home-about" data-reveal>
           <div>
-            <p class="eyebrow">Who We Are</p>
             <h2>About Mreva Media</h2>
             <p>At <strong>Mreva Media</strong> we don't just document events, we craft visual stories that celebrate
               culture, emotion and connection. Proudly based in Mandeni, KwaZulu-Natal, our team brings over five years
@@ -81,7 +105,7 @@
               creativity and care.</p>
             <a class="btn btn--gold-ghost" href="about.html">Learn More About Us</a>
           </div>
-          <img src="images/brand/mreva-media.png" alt="Mreva Media logo" loading="lazy">
+          <div class="home-about__logo"><img src="assets/brand/mreva-media-horizontal-lg.png" alt="Mreva Media company logo" loading="lazy"></div>
         </div>
       </div>
     </section>
@@ -99,7 +123,7 @@
         <div class="grid grid--3" data-reveal>
           <a class="tile" href="photography.html">
             <div class="tile__media">
-              <img src="images/wedding/wedding1.jpg" alt="Bridal portrait photographed by Mreva Media" loading="lazy">
+              <img data-photo="weddingCover" loading="lazy">
             </div>
             <div class="tile__body">
               <div>
@@ -116,7 +140,7 @@
 
           <a class="tile" href="video.html">
             <div class="tile__media">
-              <img src="images/ceremony/ceremony4.jpg" alt="Traditional ceremony filmed by Mreva Media" loading="lazy">
+              <img data-photo="ceremonyAction" loading="lazy">
             </div>
             <div class="tile__body">
               <div>
@@ -133,8 +157,7 @@
 
           <a class="tile" href="drone.html">
             <div class="tile__media">
-              <img src="images/drone/drone4.jpg" alt="Aerial view of an event captured by Mreva Media's drone"
-                loading="lazy">
+              <img data-photo="aerialCover" loading="lazy">
             </div>
             <div class="tile__body">
               <div>
@@ -148,46 +171,6 @@
             </div>
             <span class="tile__rule"></span>
           </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- WORK -->
-    <section class="section section--line">
-      <div class="wrap">
-        <div class="section-head section-head--split" data-reveal>
-          <div>
-            <p class="eyebrow">Our Work</p>
-            <h2>Explore our work</h2>
-            <p>A curated selection of our finest photography and videography projects, showcasing the artistry and
-              dedication we bring to every event.</p>
-          </div>
-          <a class="btn btn--ghost" href="gallery.html">View Full Gallery</a>
-        </div>
-
-        <div class="filmstrip" data-reveal>
-          <img src="images/ceremony/ceremony1.jpg" alt="Traditional ceremony photography" loading="lazy"
-            data-gallery="ceremony" data-index="0">
-          <img src="images/wedding/wedding3.jpg" alt="Wedding photography" loading="lazy" data-gallery="wedding"
-            data-index="2">
-          <img src="images/graduation/grad5.jpg" alt="Graduation photography" loading="lazy" data-gallery="graduation"
-            data-index="4">
-          <img src="images/tradditional/tradditional5.jpg" alt="Traditional attire photography" loading="lazy"
-            data-gallery="tradditional" data-index="4">
-          <img src="images/photoshoot/photoshoot1.jpg" alt="Portrait photoshoot" loading="lazy"
-            data-gallery="photoshoot" data-index="0">
-          <img src="images/drone/drone1.jpg" alt="Aerial landscape photography" loading="lazy" data-gallery="drone"
-            data-index="0">
-          <img src="images/wedding/wedding8.jpg" alt="Beach wedding photography" loading="lazy" data-gallery="wedding"
-            data-index="7">
-          <img src="images/graduation/grad1.jpg" alt="Graduation portrait" loading="lazy" data-gallery="graduation"
-            data-index="0">
-        </div>
-
-        <div class="stats" style="margin-top:2.5rem" data-reveal>
-          <div><b>100+</b><span>Happy Clients</span></div>
-          <div><b>1000+</b><span>Shots Delivered</span></div>
-          <div><b>5+</b><span>Years of Storytelling</span></div>
         </div>
       </div>
     </section>
@@ -220,35 +203,8 @@
       </div>
     </section>
 
-    <!-- FILM -->
-    <section class="section section--line">
-      <div class="wrap">
-        <div class="section-head section-head--split" data-reveal>
-          <div>
-            <p class="eyebrow">On Film</p>
-            <h2>We don't just shoot stills</h2>
-            <p>Umkhehlo ka Xoliswa &amp; Mazwi, a highlight film from a recent ceremony.</p>
-          </div>
-          <a class="btn btn--ghost" href="video.html">More Films</a>
-        </div>
-
-        <!-- Click-to-load: the video file is only downloaded once the visitor
-             presses play, so the page stays light on mobile data. -->
-        <div class="video-frame video-lazy" data-reveal
-          data-video-src="videos/Umembeso &amp; Umkhehlo Ka Nozii Mkhabela_002.mp4">
-          <img src="images/video-poster.jpg" alt="Title card from the Umkhehlo ka Xoliswa &amp; Mazwi highlight film"
-            width="1280" height="720">
-          <button class="video-lazy__play" type="button" aria-label="Play the highlight film">
-            <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
-              <path fill="currentColor" d="M8 5.5v13l11-6.5-11-6.5Z" />
-            </svg>
-          </button>
-        </div>
-      </div>
-    </section>
-
     <!-- HOW IT WORKS -->
-    <section class="section section--line">
+    <section class="section section--light">
       <div class="wrap">
         <div class="section-head" data-reveal>
           <p class="eyebrow">How It Works</p>
@@ -290,23 +246,6 @@
          so this section can be dropped back in once real client reviews
          are ready. -->
 
-    <!-- GIVING BACK -->
-    <section class="section section--line">
-      <div class="wrap">
-        <div class="split" data-reveal>
-          <img src="images/donation.jpg" alt="Mreva Media donating school shoes to local learners" loading="lazy">
-          <div>
-            <p class="eyebrow">Community</p>
-            <h2>Giving back</h2>
-            <p>At <strong>Mreva Media</strong> we believe in more than just capturing moments. We believe in creating
-              them for others too.</p>
-            <p>Our team has proudly donated school shoes to local children in need, as part of our mission to uplift and
-              empower our community.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- CTA -->
     <section class="cta-band">
       <div class="wrap">
@@ -325,6 +264,7 @@
 
   <footer data-site-footer></footer>
 
+  <script src="js/photos.js"></script>
   <script src="js/site.js"></script>
   <script src="js/gallery.js"></script>
   <script>

@@ -50,21 +50,14 @@ Everything visual comes from the `:root` block at the top of the stylesheet.
 Change `--gold` and the entire site re-themes. The palette is deliberately
 small: charcoal, one gold, one chrome, and neutral text. Nothing else.
 
-### 3. Photos → `images/` + `js/gallery.js`
+### 3. Photography in `js/photos.js`
 
-Galleries are generated from the `GALLERIES` list in `js/gallery.js`:
-
-```js
-wedding: { title: 'Wedding', dir: 'images/wedding', prefix: 'wedding', count: 14, ext: 'jpg' }
-```
-
-**To add photos:** save the new file into the folder following the same naming
-pattern (`wedding15.jpg`, `wedding16.jpg` …) and change `count` to the new
-total. Every grid and lightbox across the site updates automatically. You
-never edit HTML to add a photo.
-
-**To add a whole new category:** add one line to `GALLERIES`, then drop
-`<div class="gallery-grid" data-gallery-grid="yourkey"></div>` on any page.
+- Put web-ready images in the relevant category under `assets/photos/`.
+- Add or edit the filename and image description in `PHOTO_COLLECTIONS`.
+- Save a 560-pixel preview under the matching path in `assets/thumbnails/`. The gallery uses it for tiles and opens the original in the image viewer.
+- Use `PAGE_PHOTOS` to change hero images, service cards, and editorial photos.
+- Use `FEATURED_PHOTOS` to curate the homepage portfolio and `HERO_PHOTOS` to change the slideshow.
+- Originals from the Website upload are grouped by subject in `assets/originals/`. The website loads the smaller exports from `assets/photos/`.
 
 ---
 
@@ -72,12 +65,12 @@ never edit HTML to add a photo.
 
 | File | Purpose |
 |---|---|
-| `index.html` | Home: hero, services, work, testimonials, giving back |
+| `index.html` | Home: rotating photo hero, portfolio showcase, services and booking |
 | `services.html` | Overview of all three services |
 | `photography.html` | Photography detail + photoshoot gallery |
 | `video.html` | Videography detail + featured film |
 | `drone.html` | Drone detail + aerial gallery |
-| `gallery.html` | Full portfolio, six categories |
+| `gallery.html` | Full portfolio and category filters |
 | `packages.html` | Basic / Standard / Premium |
 | `booking.html` | Booking form + full Terms & Conditions |
 | `contact.html` | Contact details + enquiry form |
@@ -87,29 +80,13 @@ never edit HTML to add a photo.
 
 ## Folder structure
 
-```
-/
-├── *.html                  all 13 pages (must stay at root, these are the live URLs)
-├── css/
-│   └── style.css           the whole design system
-├── js/
-│   ├── site.js             business config + header/footer/WhatsApp button
-│   └── gallery.js          gallery data + lightbox
-├── images/
-│   ├── brand/              Mreva Media and Mreva Holdings logos
-│   ├── icon/               legacy PNG icons (site icons are now inline SVG)
-│   ├── wedding/  ceremony/  tradditional/
-│   ├── graduation/  photoshoot/  drone/  team/
-├── videos/
-├── service-worker.js       must stay at root to control the whole site
-├── manifest.json, site.webmanifest, sitemap.xml, robots.txt, CNAME
-└── favicon.*, apple-touch-icon.png, web-app-manifest-*.png   (root by convention)
-```
-
-`service-worker.js`, the favicons and the HTML pages have to stay at root,
-everything else is grouped.
-
----
+- Root HTML files contain the 13 live pages.
+- `css/style.css` contains the shared design.
+- `js/site.js` manages business details and shared components.
+- `js/photos.js` manages photo paths, categories and descriptions.
+- `js/gallery.js` renders the portfolio, filters and image viewer.
+- `assets/` holds branding, icons, photography, originals and video.
+- Deployment files, manifests, favicons and the service worker stay at the root.
 
 ## Forms
 
@@ -119,9 +96,6 @@ Both forms post to [FormSubmit](https://formsubmit.co) and redirect to
 
 ## Notes
 
-- Images are the heaviest part of the site. Several originals are 5-12 MB.
-  Resizing the largest ones to roughly 2000px on the long edge, at ~80% JPEG
-  quality, will noticeably speed up the gallery without visible quality loss.
 - The service worker is network-first. If you ever do see a stale page while
   developing, hard-refresh (Ctrl+Shift+R) or bump `CACHE_VERSION` in
   `service-worker.js`.
