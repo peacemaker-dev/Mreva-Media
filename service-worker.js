@@ -8,7 +8,7 @@
    Bump CACHE_VERSION whenever you want to force every visitor onto new files.
    ========================================================================== */
 
-const CACHE_VERSION = 'mreva-v16';
+const CACHE_VERSION = 'mreva-v17';
 const SHELL = [
   '/',
   '/index.html',

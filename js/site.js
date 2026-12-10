@@ -21,14 +21,13 @@ const SITE = {
   phonePrimary:   '079 048 1198',
   phoneSecondary: '076 079 5077',
   whatsapp:       '27790481198',           // international format, no + or spaces
-  email:          'mrevasimiso17@gmail.com',
+  email:          'mlamulipeace01@gmail.com',
 
   /* ---- Social ----------------------------------------------------------- */
   social: [
-    { name: 'Facebook',  icon: 'facebook',  url: 'https://www.facebook.com/share/16ppGU4Q1E/' },
-    { name: 'Instagram', icon: 'instagram', url: 'https://www.instagram.com/mrevawangempela' },
-    { name: 'TikTok',    icon: 'tiktok',    url: 'https://www.tiktok.com/@mrevawangempelamn' },
-    { name: 'YouTube',   icon: 'youtube',   url: 'https://youtube.com/@mrevamedia' }
+    { name: 'Facebook',  icon: 'facebook',  url: 'https://www.facebook.com/profile.php?id=61596177024171' },
+    { name: 'Instagram', icon: 'instagram', url: 'https://www.instagram.com/mrevamediapty/' },
+    { name: 'TikTok',    icon: 'tiktok',    url: 'https://www.tiktok.com/@mrevawangempelamn' }
   ],
 
   /* ---- Brand assets ----------------------------------------------------- */
@@ -87,7 +86,6 @@ const ICON_PATHS = {
   facebook:  '<path fill="currentColor" d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.49-3.91 3.77-3.91 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.45 2.9h-2.33V22c4.78-.76 8.44-4.92 8.44-9.94Z"/>',
   instagram: '<rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.7" fill="none"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7" fill="none"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/>',
   tiktok:    '<path fill="currentColor" d="M16.5 2h-3v13.2a2.6 2.6 0 1 1-2.1-2.55V9.5A5.75 5.75 0 1 0 16.5 15.2V8.6a6.6 6.6 0 0 0 3.9 1.27v-3A3.7 3.7 0 0 1 16.5 2Z"/>',
-  youtube:   '<path fill="currentColor" d="M22.5 7.3a2.7 2.7 0 0 0-1.9-1.9C18.9 5 12 5 12 5s-6.9 0-8.6.4A2.7 2.7 0 0 0 1.5 7.3 28 28 0 0 0 1.1 12a28 28 0 0 0 .4 4.7 2.7 2.7 0 0 0 1.9 1.9c1.7.4 8.6.4 8.6.4s6.9 0 8.6-.4a2.7 2.7 0 0 0 1.9-1.9 28 28 0 0 0 .4-4.7 28 28 0 0 0-.4-4.7ZM9.9 15.2V8.8l5.6 3.2-5.6 3.2Z"/>',
   whatsapp:  '<path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22.3l5.3-1.4A10 10 0 1 0 12 2Zm0 18.1c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.1 8.1 0 1 1 12 20.1Zm4.6-5.8c-.25-.13-1.5-.74-1.73-.82-.23-.09-.4-.13-.57.12s-.65.82-.8 1c-.15.17-.3.19-.55.06a6.6 6.6 0 0 1-1.95-1.2 7.3 7.3 0 0 1-1.35-1.68c-.14-.25 0-.38.11-.5l.38-.44c.12-.15.16-.25.25-.42a.46.46 0 0 0 0-.44c-.07-.12-.57-1.37-.78-1.88-.2-.48-.41-.42-.57-.43h-.48a.93.93 0 0 0-.67.31 2.83 2.83 0 0 0-.88 2.1A4.9 4.9 0 0 0 9.07 15a11.2 11.2 0 0 0 4.3 3.8 5 5 0 0 0 2.27.44 2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .15-1.2c-.06-.11-.23-.18-.48-.3Z"/>',
   phone:     '<path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.56.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.57 1 1 0 0 1-.25 1l-2.22 2.23Z"/>',
   email:     '<rect x="2.5" y="4.5" width="19" height="15" rx="2.5" stroke="currentColor" stroke-width="1.7" fill="none"/><path d="M3.5 7 12 13l8.5-6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
